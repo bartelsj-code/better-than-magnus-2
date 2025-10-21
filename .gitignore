@@ -17,3 +17,10 @@ infra_pgdata/
 infra_redisdata/
 
 .pytest_cache/
+
+*.pyc
+*.log
+
+
+.coverage
+htmlcov/
