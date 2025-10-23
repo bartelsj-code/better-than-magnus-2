@@ -1,3 +1,7 @@
+DROP VIEW IF EXISTS edges_all CASCADE;
+
+
+
 CREATE TABLE IF NOT EXISTS games (
     game_id      TEXT PRIMARY KEY,
     white_id     BIGINT NOT NULL REFERENCES players(id) ON DELETE CASCADE,

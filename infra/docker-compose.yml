@@ -8,13 +8,22 @@ services:
       POSTGRES_PASSWORD: apppass
       POSTGRES_DB: btm
     ports: ["5432:5432"]
+    # healthcheck:
+    #   test: ["CMD-SHELL", "pg_isready -U jonas -d btm"]
+    #   interval: 5s
+    #   timeout: 3s
+    #   retries: 10
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U jonas -d btm"]
+      test: ["CMD-SHELL", "pg_isready -U appuser -d btm -h 127.0.0.1"]
       interval: 5s
       timeout: 3s
       retries: 10
+
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  # infra/docker-compose.yml
+
 
   redis:
     image: redis:7-alpine
